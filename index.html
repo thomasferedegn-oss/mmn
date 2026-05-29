@@ -1,0 +1,1547 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grade 4 English Assessment - Commonalities, Differences & Woodwork</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#f5f7ff',
+              100: '#ebf0ff',
+              600: '#3b82f6',
+              700: '#1d4ed8',
+              800: '#1e40af',
+              900: '#1e3a8a'
+            },
+            accent: {
+              gold: '#fbbf24',
+              goldHover: '#f59e0b'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+Ethiopic:wght@300;400;500;600;700&display=swap');
+    body {
+      font-family: 'Inter', 'Noto Sans Ethiopic', sans-serif;
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: rgba(0,0,0,0.05);
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: rgba(0,0,0,0.2);
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col antialiased transition-colors duration-200">
+
+  <!-- Floating Audio Status Indicator -->
+  <div id="narratorIndicator" class="fixed top-4 right-4 z-50 bg-indigo-900 text-white px-3 py-1.5 rounded-full shadow-lg text-xs font-semibold flex items-center gap-2 border border-indigo-700/50 hidden animate-bounce">
+    <span class="relative flex h-2 w-2">
+      <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent-gold opacity-75"></span>
+      <span class="relative inline-flex rounded-full h-2 w-2 bg-accent-gold"></span>
+    </span>
+    <i class="fa-solid fa-volume-high"></i> <span id="narratorStatusText">Speaking (British Voice)...</span>
+  </div>
+
+  <!-- Main Container -->
+  <div class="flex-grow flex flex-col max-w-6xl w-full mx-auto p-4 md:p-6 lg:p-8">
+
+    <!-- Header Navigation -->
+    <header class="flex justify-between items-center mb-6 pb-4 border-b border-slate-200">
+      <div class="flex items-center gap-3">
+        <div class="bg-indigo-600 text-white p-2.5 rounded-xl shadow-md shadow-indigo-200">
+          <i class="fa-solid fa-graduation-cap text-xl"></i>
+        </div>
+        <div>
+          <h1 class="text-lg md:text-xl font-bold text-slate-900 leading-tight">English Assessment</h1>
+          <p class="text-xs text-slate-500 font-medium">Grade 4 • Commonalities, Differences & Woodwork</p>
+        </div>
+      </div>
+      <!-- Controls -->
+      <div class="flex items-center gap-3">
+        <!-- Narrator Control -->
+        <button id="globalNarratorBtn" onclick="toggleGlobalNarrator()" class="flex items-center gap-2 bg-white border border-slate-200 hover:border-slate-300 text-slate-700 px-3 py-2 rounded-xl text-xs font-semibold shadow-sm transition hover:bg-slate-50">
+          <i id="narratorIcon" class="fa-solid fa-volume-high text-indigo-600 text-sm"></i>
+          <span class="hidden sm:inline">British Narrator:</span>
+          <span id="narratorStateLabel" class="text-green-600 font-bold">ON</span>
+        </button>
+        <!-- Teacher Dashboard Toggle -->
+        <button onclick="toggleTeacherDashboard()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-2 rounded-xl text-xs font-semibold shadow-sm transition flex items-center gap-1">
+          <i class="fa-solid fa-chalkboard-user"></i>
+          <span class="hidden sm:inline">Teacher Dashboard</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Start / Registration Container -->
+    <main id="startScreen" class="bg-white rounded-2xl shadow-xl border border-slate-100 p-6 md:p-12 max-w-2xl mx-auto my-auto w-full transition-all duration-300 transform scale-100">
+      <div class="text-center mb-8">
+        <div class="inline-block bg-indigo-50 text-indigo-600 p-4 rounded-full mb-4">
+          <i class="fa-solid fa-book-open text-4xl"></i>
+        </div>
+        <h2 class="text-2xl md:text-3xl font-black text-slate-900">Let's Get Started!</h2>
+        <p class="text-sm text-slate-500 mt-2 max-w-md mx-auto">Welcome to your interactive English Assessment. Please fill out your details below to unlock the test platform.</p>
+      </div>
+
+      <form id="registrationForm" onsubmit="startAssessment(event)" class="space-y-5">
+        <div>
+          <label for="studentName" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Student Full Name</label>
+          <div class="relative">
+            <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-400">
+              <i class="fa-solid fa-user-graduate"></i>
+            </span>
+            <input type="text" id="studentName" required class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm transition-all shadow-sm placeholder:text-slate-400" placeholder="e.g. Samuel Alene">
+          </div>
+        </div>
+
+        <div>
+          <label for="studentId" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Student ID Number</label>
+          <div class="relative">
+            <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-400">
+              <i class="fa-solid fa-id-card"></i>
+            </span>
+            <input type="text" id="studentId" required class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm transition-all shadow-sm placeholder:text-slate-400" placeholder="e.g. G4-2026-004">
+          </div>
+        </div>
+
+        <div class="bg-indigo-50/50 rounded-xl p-4 border border-indigo-100 text-xs text-indigo-900 space-y-2">
+          <div class="flex gap-2 font-semibold">
+            <i class="fa-solid fa-info-circle text-indigo-600 mt-0.5"></i>
+            <span>Test Overview:</span>
+          </div>
+          <ul class="list-disc list-inside pl-1 space-y-1 text-slate-600 font-medium">
+            <li>50 Complete Questions covering Vocabulary, Context, & Grammar.</li>
+            <li>Instant feedback & detailed explanations on every selection.</li>
+            <li>Voice Assistance is configured with a high-fidelity British accent narrator.</li>
+            <li>Click the "Submit Test" button upon completing the evaluation.</li>
+          </ul>
+        </div>
+
+        <button type="submit" class="w-full py-4 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl shadow-lg shadow-indigo-100 transition-all transform active:scale-98 flex items-center justify-center gap-2 text-sm">
+          <span>Begin Assessment</span>
+          <i class="fa-solid fa-arrow-right"></i>
+        </button>
+      </form>
+    </main>
+
+    <!-- Quiz Platform Workspace -->
+    <main id="quizScreen" class="hidden flex-grow grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+      
+      <!-- Left: Active Question Console -->
+      <section class="lg:col-span-8 flex flex-col justify-between bg-white rounded-2xl shadow-xl border border-slate-100 p-6 md:p-8 relative">
+        
+        <!-- Interactive Header Details -->
+        <div class="flex justify-between items-center pb-4 mb-4 border-b border-slate-100 text-xs">
+          <div class="flex items-center gap-2">
+            <span id="sectionBadge" class="bg-indigo-50 text-indigo-700 font-bold px-3 py-1 rounded-full uppercase tracking-wider"></span>
+          </div>
+          <!-- Question Audio Trigger -->
+          <button onclick="readActiveQuestion()" class="flex items-center gap-1.5 text-slate-600 hover:text-indigo-600 font-bold bg-slate-50 hover:bg-slate-100 px-3 py-1.5 rounded-lg transition">
+            <i class="fa-solid fa-circle-play text-indigo-500"></i>
+            <span>Listen</span>
+          </button>
+        </div>
+
+        <!-- Question Body Area -->
+        <div class="flex-grow flex flex-col justify-center py-4">
+          <div class="flex gap-3 items-start">
+            <span id="questionNumberIndicator" class="bg-indigo-600 text-white font-bold text-sm w-8 h-8 rounded-full flex items-center justify-center shrink-0 shadow-sm shadow-indigo-100"></span>
+            <h3 id="questionText" class="text-base md:text-lg font-bold text-slate-900 pt-0.5 leading-relaxed"></h3>
+          </div>
+
+          <!-- Multiple Choice Options Wrapper -->
+          <div id="optionsWrapper" class="space-y-3 mt-6">
+            <!-- Dynamic Buttons generated by Javascript -->
+          </div>
+
+          <!-- Explanation Box Container -->
+          <div id="explanationContainer" class="hidden mt-6 bg-slate-50 rounded-xl border border-slate-200 overflow-hidden animate-fadeIn">
+            <div class="bg-slate-100 px-4 py-2 text-xs font-bold text-slate-700 flex justify-between items-center">
+              <span>EXPLANATION / ማብራሪያ</span>
+              <button onclick="speakExplanation()" class="text-indigo-600 hover:text-indigo-800 flex items-center gap-1 text-[10px]">
+                <i class="fa-solid fa-volume-high"></i> Listen / አድምጥ
+              </button>
+            </div>
+            <div class="p-4 space-y-3">
+              <div>
+                <p class="text-[10px] uppercase font-bold tracking-wider text-slate-400">English</p>
+                <p id="explanationTextEn" class="text-xs text-slate-600 font-semibold leading-relaxed mt-1"></p>
+              </div>
+              <div class="pt-2.5 border-t border-slate-200">
+                <p class="text-[10px] uppercase font-bold tracking-wider text-slate-400">Amharic / አማርኛ</p>
+                <p id="explanationTextAm" class="text-xs text-slate-700 font-medium leading-relaxed mt-1"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Navigation Controls Panel -->
+        <div class="flex items-center justify-between pt-6 mt-6 border-t border-slate-100">
+          <button id="prevBtn" onclick="prevQuestion()" class="flex items-center gap-2 bg-slate-100 hover:bg-slate-200 text-slate-700 px-4 py-2.5 rounded-xl text-xs font-semibold transition">
+            <i class="fa-solid fa-chevron-left"></i>
+            <span>Back</span>
+          </button>
+
+          <div class="flex gap-2">
+            <button id="skipBtn" onclick="nextQuestion()" class="flex items-center gap-2 bg-slate-100 hover:bg-slate-200 text-slate-700 px-4 py-2.5 rounded-xl text-xs font-semibold transition">
+              <span>Skip</span>
+              <i class="fa-solid fa-angles-right"></i>
+            </button>
+            <button id="submitTestBtn" onclick="triggerTestSubmission()" class="hidden flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white px-5 py-2.5 rounded-xl text-xs font-bold transition shadow-lg shadow-emerald-100">
+              <i class="fa-solid fa-check-double"></i>
+              <span>Submit Test</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right: Progress tracker, stats, & profile metadata -->
+      <section class="lg:col-span-4 flex flex-col gap-4">
+        
+        <!-- Score / Student card -->
+        <div class="bg-gradient-to-br from-indigo-900 to-slate-900 text-white rounded-2xl p-5 shadow-xl flex flex-col justify-between">
+          <div class="flex justify-between items-start mb-4">
+            <div>
+              <p id="trackerStudentName" class="font-extrabold text-base tracking-wide"></p>
+              <p id="trackerStudentId" class="text-[11px] text-indigo-300 font-mono mt-0.5"></p>
+            </div>
+            <span class="bg-indigo-800/80 text-white text-[10px] font-bold px-2 py-1 rounded-md border border-indigo-700">STUDENT</span>
+          </div>
+          
+          <div class="grid grid-cols-2 gap-3 mt-2 pt-3 border-t border-indigo-800/50">
+            <div>
+              <p class="text-[10px] text-indigo-300 font-medium">Auto-Grade</p>
+              <p class="text-xl font-bold mt-1" id="scoreIndicator">0 / 50</p>
+            </div>
+            <div>
+              <p class="text-[10px] text-indigo-300 font-medium">Completion</p>
+              <p class="text-xl font-bold mt-1" id="completionIndicator">0%</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 50 Question Map -->
+        <div class="bg-white rounded-2xl border border-slate-100 p-5 shadow-xl flex-grow flex flex-col justify-between">
+          <div>
+            <h4 class="text-xs font-extrabold uppercase tracking-widest text-slate-400 mb-3 flex items-center justify-between">
+              <span>Question Grid Map</span>
+              <span id="gridProgressText" class="text-indigo-600">0/50 Completed</span>
+            </h4>
+            <!-- Grid Scroll Frame -->
+            <div class="grid grid-cols-10 gap-1.5 max-h-[220px] lg:max-h-[300px] overflow-y-auto pr-2 custom-scrollbar" id="questionGrid">
+              <!-- Dynamically rendered index buttons -->
+            </div>
+          </div>
+
+          <!-- Color Coding Indicators -->
+          <div class="mt-4 pt-4 border-t border-slate-100 grid grid-cols-3 gap-2 text-[10px] font-bold text-slate-500">
+            <div class="flex items-center gap-1.5">
+              <span class="w-2.5 h-2.5 rounded bg-green-500 block"></span>
+              <span>Correct</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span class="w-2.5 h-2.5 rounded bg-red-500 block"></span>
+              <span>Incorrect</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span class="w-2.5 h-2.5 rounded border-2 border-indigo-600 bg-white block"></span>
+              <span>Active</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Comprehensive Scoreboard & Review Screen -->
+    <main id="resultsScreen" class="hidden max-w-2xl mx-auto my-auto w-full bg-white rounded-3xl shadow-2xl border border-slate-100 overflow-hidden transform transition-all duration-300 scale-95">
+      <div class="bg-gradient-to-br from-indigo-950 to-slate-900 p-8 text-white text-center relative overflow-hidden">
+        <!-- Confetti effect simulated -->
+        <div class="absolute -top-12 -left-12 w-32 h-32 bg-indigo-500/20 rounded-full blur-xl"></div>
+        <div class="absolute -bottom-12 -right-12 w-32 h-32 bg-indigo-500/20 rounded-full blur-xl"></div>
+
+        <div class="inline-block bg-indigo-900/60 text-accent-gold p-4 rounded-full border border-indigo-800/80 mb-4 animate-bounce">
+          <i class="fa-solid fa-trophy text-4xl"></i>
+        </div>
+        <h2 class="text-2xl font-black">Assessment Complete!</h2>
+        <p class="text-indigo-200 text-xs font-semibold mt-1">Ethiopian Grade 4 Curriculum assessment results parsed below.</p>
+      </div>
+
+      <div class="p-6 md:p-8 space-y-6">
+        <!-- Score Card Details -->
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5 space-y-4">
+          <div class="grid grid-cols-2 gap-4">
+            <div class="space-y-1">
+              <span class="text-[10px] font-extrabold uppercase tracking-widest text-slate-400">Student Profile</span>
+              <p id="resStudentName" class="text-sm font-bold text-slate-800"></p>
+              <p id="resStudentId" class="text-xs text-slate-500 font-mono"></p>
+            </div>
+            <div class="text-right space-y-1">
+              <span class="text-[10px] font-extrabold uppercase tracking-widest text-slate-400">Score Achieved</span>
+              <p id="resScore" class="text-xl font-black text-indigo-600"></p>
+              <p id="resPercentage" class="text-xs text-slate-500 font-bold"></p>
+            </div>
+          </div>
+
+          <!-- Dynamic Status Message -->
+          <div id="performanceBanner" class="p-3.5 rounded-xl text-center font-bold text-xs"></div>
+        </div>
+
+        <!-- Instructor Email Pipeline Action -->
+        <div class="space-y-3">
+          <div class="bg-amber-50 border border-amber-200 rounded-xl p-4 text-xs text-amber-900 flex gap-3">
+            <i class="fa-solid fa-envelope-open-text text-amber-600 text-lg shrink-0 mt-0.5"></i>
+            <div>
+              <p class="font-bold">Send Score directly to Teacher</p>
+              <p class="text-slate-600 mt-0.5">Clicking the button below loads your preset mailer application configured to send this full detailed grade profile directly to <strong>mesayferedegn2@gmail.com</strong>.</p>
+            </div>
+          </div>
+          
+          <button onclick="dispatchScoreEmail()" class="w-full py-4 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl shadow-lg transition-all flex items-center justify-center gap-2 text-sm">
+            <i class="fa-solid fa-paper-plane"></i>
+            <span>Send Email to Teacher</span>
+          </button>
+        </div>
+
+        <div class="flex gap-3 justify-center pt-2">
+          <button onclick="restartAssessment()" class="px-5 py-2.5 border border-slate-200 hover:bg-slate-50 text-slate-700 font-semibold rounded-xl text-xs transition">
+            <i class="fa-solid fa-rotate-left"></i> Take Quiz Again
+          </button>
+          <button onclick="toggleTeacherDashboard(true)" class="px-5 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold rounded-xl text-xs transition">
+            <i class="fa-solid fa-users-viewfinder"></i> View Saved Profiles
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <!-- Teacher Admin Dashboard Modal -->
+    <section id="teacherDashboard" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+      <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 max-w-3xl w-full flex flex-col overflow-hidden max-h-[85vh] animate-scaleIn">
+        <div class="bg-slate-950 p-5 text-white flex justify-between items-center">
+          <div class="flex items-center gap-2">
+            <i class="fa-solid fa-chalkboard-user text-indigo-400 text-lg"></i>
+            <h3 class="font-black text-sm uppercase tracking-wider">Teacher Summary Dashboard</h3>
+          </div>
+          <button onclick="toggleTeacherDashboard()" class="text-slate-400 hover:text-white transition">
+            <i class="fa-solid fa-circle-xmark text-lg"></i>
+          </button>
+        </div>
+
+        <div class="p-6 overflow-y-auto space-y-4 flex-grow custom-scrollbar">
+          <p class="text-xs text-slate-500 font-medium">Below are the student quiz performance summaries stored in memory. You can copy the raw data or clear records.</p>
+          
+          <div class="overflow-x-auto border border-slate-200 rounded-xl">
+            <table class="w-full text-left text-xs border-collapse">
+              <thead>
+                <tr class="bg-slate-50 border-b border-slate-200 text-slate-600 font-bold uppercase tracking-wider">
+                  <th class="p-3">Student Name</th>
+                  <th class="p-3">Student ID</th>
+                  <th class="p-3">Correct Answers</th>
+                  <th class="p-3">Grade Percentage</th>
+                  <th class="p-3">Timestamp</th>
+                </tr>
+              </thead>
+              <tbody id="teacherTableBody">
+                <!-- Javascript dynamically appends rows here -->
+              </tbody>
+            </table>
+          </div>
+
+          <div id="emptyDashboardState" class="hidden text-center py-8 space-y-2">
+            <i class="fa-solid fa-folder-open text-slate-300 text-3xl"></i>
+            <p class="text-xs text-slate-400 font-bold">No candidate results logged yet.</p>
+          </div>
+        </div>
+
+        <div class="bg-slate-50 p-4 border-t border-slate-200 flex justify-end gap-3">
+          <button onclick="clearDashboardRecords()" class="px-4 py-2 border border-red-200 text-red-600 hover:bg-red-50 rounded-xl text-xs font-semibold transition">
+            <i class="fa-solid fa-trash-can"></i> Clear All Data
+          </button>
+          <button onclick="toggleTeacherDashboard()" class="px-5 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-semibold transition">
+            <span>Close View</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <footer class="bg-slate-100 border-t border-slate-200 mt-auto py-4 text-center text-[11px] font-medium text-slate-400">
+    <div class="max-w-6xl mx-auto px-4 flex flex-col md:flex-row justify-between items-center gap-2">
+      <p>© 2026 Grade 4 English Assessment System. All rights reserved.</p>
+      <p>Ethiopian Curriculum Units 9 & 10 Integration System.</p>
+    </div>
+  </footer>
+
+  <script>
+    // --- APP GLOBAL STATE VARIABLES ---
+    let globalNarratorActive = true;
+    let synth = window.speechSynthesis;
+    let britishVoice = null;
+    let activeQuestionIndex = 0;
+    let activeStudent = { name: "", id: "" };
+    let questionAnswers = {}; // Mapping of { questionIndex: { chosenOpt: char, correct: boolean } }
+    let teacherSubmissions = [];
+
+    // Local Storage check for Teacher Dashboard
+    if(localStorage.getItem('grade4_assessment_submissions')) {
+      try {
+        teacherSubmissions = JSON.parse(localStorage.getItem('grade4_assessment_submissions'));
+      } catch(e) {
+        teacherSubmissions = [];
+      }
+    }
+
+    // --- COMPLETE 50 QUESTIONS MASTER ARRAY ---
+    const assessmentQuestions = [
+      // PART I: VOCABULARY MATCHING (10 QS)
+      {
+        id: 1,
+        section: "Part I: Vocabulary Matching",
+        question: "What is the contextual meaning of the word 'Commonality'?",
+        options: {
+          A: "Skill or practical knowledge related to a mechanical/industrial art.",
+          B: "Marked contrasts, structural differences, or opposing qualities.",
+          C: "Shared features, traits, or collective characteristics.",
+          D: "Documents, rulebooks, or instructions describing procedural steps."
+        },
+        correct: "C",
+        explainEn: "Commonality means sharing similar features, traits, or collective characteristics.",
+        explainAm: "'Commonality' (ጋራ ባህሪ) ማለት የተጋሩ ባህሪያት፣ የጋራ መገለጫዎች ወይም አብሮነት ማለት ነው።"
+      },
+      {
+        id: 2,
+        section: "Part I: Vocabulary Matching",
+        question: "What is the contextual meaning of the word 'Diversity'?",
+        options: {
+          A: "Done by hands rather than automatic machinery or electronic power.",
+          B: "A state of variety, distinct ethnicities, or multi-cultural mix.",
+          C: "Having or showing great love, pride, and support for one's country.",
+          D: "Progress, technical growth, or structural development."
+        },
+        correct: "B",
+        explainEn: "Diversity represents a state of variety, distinct ethnicities, or multi-cultural mix.",
+        explainAm: "'Diversity' (ብዝሃነት) ማለት ልዩነት፣ የተለያየ ጎሳ ወይም የባህል ድብልቅ ሁኔታ ማለት ነው።"
+      },
+      {
+        id: 3,
+        section: "Part I: Vocabulary Matching",
+        question: "What is the contextual meaning of the word 'Patriotic'?",
+        options: {
+          A: "Quality of being safe; freedom from danger, injury, or risk.",
+          B: "The skilled craft or activity of making high-quality wooden furniture.",
+          C: "Skill or practical knowledge related to a mechanical/industrial art.",
+          D: "Having or showing great love, pride, and support for one's country."
+        },
+        correct: "D",
+        explainEn: "Patriotic describes having or showing great love, pride, and support for one's country.",
+        explainAm: "'Patriotic' (ሀገር ወዳድ) ማለት ለራስ ሀገር ታላቅ ፍቅርን፣ ኩራትን እና ድጋፍን ማሳየት ነው።"
+      },
+      {
+        id: 4,
+        section: "Part I: Vocabulary Matching",
+        question: "What is the contextual meaning of the word 'Contrasts'?",
+        options: {
+          A: "Marked contrasts, structural differences, or opposing qualities.",
+          B: "Documents, rulebooks, or instructions describing procedural steps.",
+          C: "Progress, technical growth, or structural development.",
+          D: "Done by hands rather than automatic machinery or electronic power."
+        },
+        correct: "A",
+        explainEn: "Contrasts are marked differences, structural differences, or opposing qualities.",
+        explainAm: "'Contrasts' (ንፅፅር/ልዩነት) ማለት ግልጽ ልዩነቶች፣ መዋቅራዊ ልዩነቶች ወይም ተቃራኒ ባህሪያት ናቸው።"
+      },
+      {
+        id: 5,
+        section: "Part I: Vocabulary Matching",
+        question: "What is the contextual meaning of the word 'Advancement'?",
+        options: {
+          A: "Done by hands rather than automatic machinery or electronic power.",
+          B: "The skilled craft or activity of making high-quality wooden furniture.",
+          C: "Progress, technical growth, or structural development.",
+          D: "Shared features, traits, or collective characteristics."
+        },
+        correct: "C",
+        explainEn: "Advancement means progress, technical growth, or structural development.",
+        explainAm: "'Advancement' (እድገት/ቅድስና) ማለት እድገት፣ የቴክኖሎጂ ማደግ ወይም መዋቅራዊ ልማት ማለት ነው።"
+      },
+      {
+        id: 6,
+        section: "Part I: Vocabulary Matching",
+        question: "What is the contextual meaning of the word 'Manual'?",
+        options: {
+          A: "Done by hands rather than automatic machinery or electronic power.",
+          B: "Skill or practical knowledge related to a mechanical/industrial art.",
+          C: "Quality of being safe; freedom from danger, injury, or risk.",
+          D: "Documents, rulebooks, or instructions describing procedural steps."
+        },
+        correct: "A",
+        explainEn: "Manual refers to work done by hands rather than automatic machinery or electronic power.",
+        explainAm: "'Manual' (በእጅ የሚሰራ) ማለት በራስ-ሰር ማሽነሪ ወይም በኤሌክትሮኒክ ኃይል ሳይሆን በእጅ የሚሰራ ስራ ነው።"
+      },
+      {
+        id: 7,
+        section: "Part I: Vocabulary Matching",
+        question: "What is the contextual meaning of the word 'Guidelines'?",
+        options: {
+          A: "Shared features, traits, or collective characteristics.",
+          B: "Documents, rulebooks, or instructions describing procedural steps.",
+          C: "A state of variety, distinct ethnicities, or multi-cultural mix.",
+          D: "The skilled craft or activity of making high-quality wooden furniture."
+        },
+        correct: "B",
+        explainEn: "Guidelines represent documents, rulebooks, or instructions describing procedural steps.",
+        explainAm: "'Guidelines' (መመሪያዎች) ማለት የአሰራር ሂደቶችን የሚገልጹ ሰነዶች፣ ደንቦች ወይም መመሪያዎች ናቸው።"
+      },
+      {
+        id: 8,
+        section: "Part I: Vocabulary Matching",
+        question: "What is the contextual meaning of the word 'Technical'?",
+        options: {
+          A: "Having or showing great love, pride, and support for one's country.",
+          B: "Quality of being safe; freedom from danger, injury, or risk.",
+          C: "Skill or practical knowledge related to a mechanical/industrial art.",
+          D: "Progress, technical growth, or structural development."
+        },
+        correct: "C",
+        explainEn: "Technical refers to skill or practical knowledge related to a mechanical or industrial art.",
+        explainAm: "'Technical' (ቴክኒካዊ) ማለት ከሜካኒካል ወይም ከኢንዱስትሪ ጥበብ ጋር የተያያዘ ክህሎት ወይም ተግባራዊ እውቀት ነው።"
+      },
+      {
+        id: 9,
+        section: "Part I: Vocabulary Matching",
+        question: "What is the contextual meaning of the word 'Safety'?",
+        options: {
+          A: "Quality of being safe; freedom from danger, injury, or risk.",
+          B: "Marked contrasts, structural differences, or opposing qualities.",
+          C: "Done by hands rather than automatic machinery or electronic power.",
+          D: "Documents, rulebooks, or instructions describing procedural steps."
+        },
+        correct: "A",
+        explainEn: "Safety is the quality of being safe; freedom from danger, injury, or risk.",
+        explainAm: "'Safety' (ደህንነት) ማለት ደህንነቱ የተጠበቀ የመሆን ጥራት፤ ከአደጋ፣ ከጉዳት ወይም ከስጋት ነፃ መሆን ማለት ነው።"
+      },
+      {
+        id: 10,
+        section: "Part I: Vocabulary Matching",
+        question: "What is the contextual meaning of the word 'Cabinetry'?",
+        options: {
+          A: "Skill or practical knowledge related to a mechanical/industrial art.",
+          B: "A state of variety, distinct ethnicities, or multi-cultural mix.",
+          C: "The skilled craft or activity of making high-quality wooden furniture.",
+          D: "Shared features, traits, or collective characteristics."
+        },
+        correct: "C",
+        explainEn: "Cabinetry refers to the skilled craft or activity of making high-quality wooden furniture.",
+        explainAm: "'Cabinetry' (የካቢኔ ስራ) ማለት ከፍተኛ ጥራት ያላቸውን የእንጨት እቃዎች የመሥራት የተዋጣለት የእጅ ጥበብ ወይም ተግባር ነው።"
+      },
+      // PART II: CONTEXTUAL FILL-IN-THE-BLANKS (5 QS)
+      {
+        id: 11,
+        section: "Part II: Contextual Fill-in-the-Blanks",
+        question: "Complete the sentence: 'Despite having diverse languages and cultures, Ethiopians share a strong sense of ______.'",
+        options: {
+          A: "unity",
+          B: "risky",
+          C: "collective",
+          D: "defend"
+        },
+        correct: "A",
+        explainEn: "Despite variations, citizens share a common state of harmony, representing 'unity'.",
+        explainAm: "የተለያዩ ቋንቋዎችና ባህሎች ቢኖሩም ኢትዮጵያውያን ጠንካራ የ'unity' (አንድነት) ስሜት ይጋራሉ።"
+      },
+      {
+        id: 12,
+        section: "Part II: Contextual Fill-in-the-Blanks",
+        question: "Complete the sentence: 'Working with speedy, motor-driven electronic blades without proper care is highly ______.'",
+        options: {
+          A: "unity",
+          B: "defend",
+          C: "unique",
+          D: "risky"
+        },
+        correct: "D",
+        explainEn: "Operating high-speed mechanical tools with negligence is hazardous and 'risky'.",
+        explainAm: "ፍጥነቱ ከፍተኛ የሆነ የሞተር መጋዞችን ያለ ጥንቃቄ መጠቀም በጣም 'risky' (አደገኛ) ነው።"
+      },
+      {
+        id: 13,
+        section: "Part II: Contextual Fill-in-the-Blanks",
+        question: "Complete the sentence: 'Local communities provide ______ support to families experiencing financial hardships.'",
+        options: {
+          A: "risky",
+          B: "collective",
+          C: "unique",
+          D: "unity"
+        },
+        correct: "B",
+        explainEn: "Support provided by an entire group is defined as 'collective' support.",
+        explainAm: "አካባቢው ማህበረሰብ ለተቸገሩ ቤተሰቦች የ'collective' (የጋራ/ህብረት) ድጋፍ ያደርጋል።"
+      },
+      {
+        id: 14,
+        section: "Part II: Contextual Fill-in-the-Blanks",
+        question: "Complete the sentence: 'Throughout their history, brave citizens stood in unison to ______ their territorial integrity.'",
+        options: {
+          A: "defend",
+          B: "unique",
+          C: "collective",
+          D: "unity"
+        },
+        correct: "A",
+        explainEn: "To stand in unison to protect borders is to 'defend' the country.",
+        explainAm: "በታሪካቸው ዘመናት ሁሉ ጀግኖች ዜጎች የሀገራቸውን የግዛት አንድነት ለመከላከል ('defend') በአንድነት ቁመዋል።"
+      },
+      {
+        id: 15,
+        section: "Part II: Contextual Fill-in-the-Blanks",
+        question: "Complete the sentence: 'Each ethnic group possesses ______ cultural practices that enrich the nation.'",
+        options: {
+          A: "unity",
+          B: "risky",
+          C: "unique",
+          D: "defend"
+        },
+        correct: "C",
+        explainEn: "Specific and distinctive practices are referred to as 'unique'.",
+        explainAm: "እያንዳንዱ ብሔር ብሔረሰብ ሀገሪቱን የሚያበለጽጉ ልዩ 'unique' (ብቸኛ/ልዩ) የባህል ልምዶች አሏቸው።"
+      },
+      // PART III: GRAMMAR & PUNCTUATION MULTIPLE CHOICE (35 QS)
+      {
+        id: 16,
+        section: "Part III: Grammar & Punctuation",
+        question: "Mamo always ______ to traditional music while studying.",
+        options: {
+          A: "listen",
+          B: "listens",
+          C: "listening",
+          D: "listened"
+        },
+        correct: "B",
+        explainEn: "With singular subjects like 'Mamo' in the simple present tense, we add 's' to the verb: 'listens'.",
+        explainAm: "በአሁን ጊዜ (Simple Present Tense) ነጠላ ባለቤት 'Mamo' ሲሆን ግሱ 's' ይጨምራል፣ ስለዚህ 'listens' ትክክል ነው።"
+      },
+      {
+        id: 17,
+        section: "Part III: Grammar & Punctuation",
+        question: "I never ______ food; my sister usually cooks our meals.",
+        options: {
+          A: "cooks",
+          B: "cooking",
+          C: "cook",
+          D: "cooked"
+        },
+        correct: "C",
+        explainEn: "With the first-person pronoun 'I' in Simple Present Tense, we use the base form of the verb: 'cook'.",
+        explainAm: "ከ 'I' (እኔ) ጋር በአሁን ጊዜ የምንጠቀመው መሰረታዊውን ግስ 'cook' ነው።"
+      },
+      {
+        id: 18,
+        section: "Part III: Grammar & Punctuation",
+        question: "She ______ Pilates and stretching exercises every single morning.",
+        options: {
+          A: "do",
+          B: "does",
+          C: "doing",
+          D: "done"
+        },
+        correct: "B",
+        explainEn: "The third-person singular pronoun 'She' requires the singular form of the verb 'do', which is 'does'.",
+        explainAm: "ለነጠላ አንስታይ 'She' የምንጠቀመው 'does' የሚለውን የግስ ቅጽ ነው።"
+      },
+      {
+        id: 19,
+        section: "Part III: Grammar & Punctuation",
+        question: "Chalichisa ______ table tennis because he prefers football.",
+        options: {
+          A: "don't play",
+          B: "doesn't plays",
+          C: "isn't play",
+          D: "doesn't play"
+        },
+        correct: "D",
+        explainEn: "For a singular subject 'Chalichisa', we use 'doesn't' + base verb 'play'. Option B is incorrect because 'plays' keeps the 's'.",
+        explainAm: "ለነጠላ ባለቤት 'Chalichisa' አሉታዊ ሲደረግ 'doesn't' ከተጨመረ በኋላ መሰረታዊ ግስ 'play' ይከተላል።"
+      },
+      {
+        id: 20,
+        section: "Part III: Grammar & Punctuation",
+        question: "Honest individuals ______ lie to their friends and family.",
+        options: {
+          A: "doesn't",
+          B: "don't",
+          C: "aren't",
+          D: "not"
+        },
+        correct: "B",
+        explainEn: "With plural subjects like 'Honest individuals', the auxiliary negative verb in Simple Present Tense is 'don't'.",
+        explainAm: "ለብዙ ቁጥር ባለቤት 'Honest individuals' የምንጠቀመው አሉታዊ ረዳት ግስ 'don't' ነው።"
+      },
+      {
+        id: 21,
+        section: "Part III: Grammar & Punctuation",
+        question: "Saba often ______ her elderly relatives in the rural village.",
+        options: {
+          A: "visits",
+          B: "visit",
+          C: "visiting",
+          D: "visited"
+        },
+        correct: "A",
+        explainEn: "The frequency adverb 'often' points to Simple Present. The third-person singular subject 'Saba' requires 'visits'.",
+        explainAm: "'often' የሚለው ቃል ዘወትር የሚደረግን ነገር ያሳያል። ነጠላ ባለቤት 'Saba' በመሆኑ 'visits' የሚለውን እንመርጣለን።"
+      },
+      {
+        id: 22,
+        section: "Part III: Grammar & Punctuation",
+        question: "Gebremdhin rarely ______ in class unless called upon.",
+        options: {
+          A: "talk",
+          B: "talks",
+          C: "talking",
+          D: "talked"
+        },
+        correct: "B",
+        explainEn: "Similarly, 'rarely' signals habitual present. The singular subject 'Gebremdhin' takes the verb with 's': 'talks'.",
+        explainAm: "ነጠላ ባለቤት 'Gebremdhin' ስለሆነ እና ልማዳዊ ድርጊት ስለሚያሳይ ግሱ 'talks' ይሆናል።"
+      },
+      {
+        id: 23,
+        section: "Part III: Grammar & Punctuation",
+        question: "Choose the correct interrogative form: 'They speak Kafanino.'",
+        options: {
+          A: "Speaks they Kafanino?",
+          B: "Do they speak Kafanino?",
+          C: "Does they speak Kafanino?",
+          D: "Are they speak Kafanino?"
+        },
+        correct: "B",
+        explainEn: "For plural pronoun 'They', we form questions in Simple Present by placing the auxiliary 'Do' first.",
+        explainAm: "ለብዙ ቁጥር 'They' ጥያቄ ለመጠየቅ 'Do'ን ከፊት እናስቀድማለን፡ 'Do they speak Kafanino?'።"
+      },
+      {
+        id: 24,
+        section: "Part III: Grammar & Punctuation",
+        question: "Identify the correct negative statement:",
+        options: {
+          A: "My father not is a lawyer.",
+          B: "My father doesn't be a lawyer.",
+          C: "My father isn't a lawyer.",
+          D: "My father is no lawyer."
+        },
+        correct: "C",
+        explainEn: "For standard state-of-being verbs (is/am/are), the negative is formed by adding 'not' directly after the verb: 'is not' (isn't).",
+        explainAm: "የመሆን ግስ 'is' አሉታዊ ሲሆን 'not' ይጨምራል፣ በአጭሩ 'isn't' ይሆናል::"
+      },
+      {
+        id: 25,
+        section: "Part III: Grammar & Punctuation",
+        question: "What are you ______ in the workshop tonight?",
+        options: {
+          A: "do",
+          B: "does",
+          C: "doing",
+          D: "did"
+        },
+        correct: "C",
+        explainEn: "The helper verb 'are' indicates Present Continuous tense, which requires the '-ing' ending: 'doing'.",
+        explainAm: "'are' የሚለው ረዳት ግስ የቀጣይ ጊዜ ድርጊትን ስለሚያሳይ 'doing' የሚለውን እንመርጣለን።"
+      },
+      {
+        id: 26,
+        section: "Part III: Grammar & Punctuation",
+        question: "He is ______ his mother at the hospital tomorrow morning.",
+        options: {
+          A: "visiting",
+          B: "visits",
+          C: "visited",
+          D: "visit"
+        },
+        correct: "A",
+        explainEn: "For scheduled future plans using Present Continuous, 'is' must be paired with 'visiting'.",
+        explainAm: "ለወደፊት የታቀደ ድርጊት በአሁን ቀጣይ ጊዜ ሲገለጽ 'is' ከ 'visiting' ጋር ይጣመራል።"
+      },
+      {
+        id: 27,
+        section: "Part III: Grammar & Punctuation",
+        question: "We are ______ basketball match this coming Sunday afternoon.",
+        options: {
+          A: "play",
+          B: "playing",
+          C: "plays",
+          D: "played"
+        },
+        correct: "B",
+        explainEn: "The auxiliary 'are' indicates continuous action, demanding the active verb 'playing'.",
+        explainAm: "ረዳት ግስ 'are' ስላለ ቀጣይነትን የሚያሳየውን 'playing' እንመርጣለን።"
+      },
+      {
+        id: 28,
+        section: "Part III: Grammar & Punctuation",
+        question: "My sister ______ TV right now in the living room.",
+        options: {
+          A: "watches",
+          B: "is watching",
+          C: "watching",
+          D: "are watching"
+        },
+        correct: "B",
+        explainEn: "'Right now' indicates an ongoing present action. Since 'My sister' is singular, we use 'is watching'.",
+        explainAm: "'Right now' (አሁን) የሚለው ድርጊቱ አሁን እየተከናወነ መሆኑን ያሳያል። 'My sister' ደግሞ ነጠላ በመሆኗ 'is watching' ትክክል ነው።"
+      },
+      {
+        id: 29,
+        section: "Part III: Grammar & Punctuation",
+        question: "The boys ______ tennis today because it is raining heavily.",
+        options: {
+          A: "aren't playing",
+          B: "don't playing",
+          C: "isn't playing",
+          D: "not playing"
+        },
+        correct: "A",
+        explainEn: "'The boys' is plural. For negative present continuous, we use 'aren't playing'.",
+        explainAm: "'The boys' ብዙ ቁጥር ስለሆነ አሉታዊ ቀጣይ ጊዜ ለመግለጽ 'aren't playing' እንጠቀማለን።"
+      },
+      {
+        id: 30,
+        section: "Part III: Grammar & Punctuation",
+        question: "Look! The women ______ on the bench in the park.",
+        options: {
+          A: "is sitting",
+          B: "are sitting",
+          C: "sits",
+          D: "sat"
+        },
+        correct: "B",
+        explainEn: "'Look!' signals an active present moment. 'The women' is a plural noun (singular is 'woman'), so 'are sitting' is correct.",
+        explainAm: "'Look!' (ተመልከት!) አሁን እየሆነ ያለን ነገር ያሳያል። 'The women' ብዙ ቁጥር ስለሆነ 'are sitting' ይሆናል።"
+      },
+      {
+        id: 31,
+        section: "Part III: Grammar & Punctuation",
+        question: "Nasiru ______ hard to master classical music this year.",
+        options: {
+          A: "is studying",
+          B: "studies",
+          C: "study",
+          D: "are studying"
+        },
+        correct: "A",
+        explainEn: "An active effort taking place around the present period ('this year') for a singular person ('Nasiru') is 'is studying'.",
+        explainAm: "'this year' (በዚህ ዓመት) እየተከናወነ ያለን ጥረት ለመግለጽ ለነጠላ ሰው 'is studying' እንጠቀማለን።"
+      },
+      {
+        id: 32,
+        section: "Part III: Grammar & Punctuation",
+        question: "The children ______ in the river at this very moment.",
+        options: {
+          A: "swims",
+          B: "is swimming",
+          C: "are swimming",
+          D: "swam"
+        },
+        correct: "C",
+        explainEn: "'At this very moment' requires continuous tense. 'The children' is plural (singular is 'child'), requiring 'are swimming'.",
+        explainAm: "'At this very moment' (በዚህ ቅጽበት) ቀጣይነትን ያሳያል። 'The children' ብዙ ቁጥር በመሆኑ 'are swimming' ይሆናል።"
+      },
+      {
+        id: 33,
+        section: "Part III: Grammar & Punctuation",
+        question: "They ______ to help dad in the garden yesterday.",
+        options: {
+          A: "helped",
+          B: "helps",
+          C: "help",
+          D: "helping"
+        },
+        correct: "A",
+        explainEn: "'Yesterday' denotes past time, requiring the simple past regular verb form 'helped'.",
+        explainAm: "'Yesterday' (ትላንት) ያለፈን ጊዜ ስለሚያሳይ መደበኛ ያለፈ ጊዜ ግስ የሆነውን 'helped' እንመርጣለን።"
+      },
+      {
+        id: 34,
+        section: "Part III: Grammar & Punctuation",
+        question: "Last week, the students ______ extremely hard for the test.",
+        options: {
+          A: "study",
+          B: "studies",
+          C: "studied",
+          D: "studying"
+        },
+        correct: "C",
+        explainEn: "'Last week' implies Simple Past. The verb 'study' is regular and becomes 'studied'.",
+        explainAm: "'Last week' (ባለፈው ሳምንት) ያለፈ ጊዜ ድርጊትን ያሳያል። ስለዚህ 'study' ወደ 'studied' ይቀየራል።"
+      },
+      {
+        id: 35,
+        section: "Part III: Grammar & Punctuation",
+        question: "We ______ traditional dances at the farewell party last night.",
+        options: {
+          A: "dance",
+          B: "danced",
+          C: "dances",
+          D: "dancing"
+        },
+        correct: "B",
+        explainEn: "The past time indicator 'last night' points to Simple Past. The past form of 'dance' is 'danced'.",
+        explainAm: "'last night' (ትላንት ማታ) ስላለ ያለፈ ጊዜ መግለጫ 'danced' ትክክለኛ ምርጫ ነው።"
+      },
+      {
+        id: 36,
+        section: "Part III: Grammar & Punctuation",
+        question: "Seena ______ next to Tigist on the grand stage yesterday.",
+        options: {
+          A: "stand",
+          B: "stands",
+          C: "stood",
+          D: "standing"
+        },
+        correct: "C",
+        explainEn: "The past marker 'yesterday' requires the past tense of the irregular verb 'stand', which is 'stood'.",
+        explainAm: "'yesterday' (ትላንት) ያለፈ ጊዜ በመሆኑ የ 'stand' መደበኛ ያልሆነ ያለፈ ጊዜ ቅጽ 'stood' ይሆናል።"
+      },
+      {
+        id: 37,
+        section: "Part III: Grammar & Punctuation",
+        question: "I ______ fresh organic apples from the local market yesterday.",
+        options: {
+          A: "buy",
+          B: "buys",
+          C: "buying",
+          D: "bought"
+        },
+        correct: "D",
+        explainEn: "'Yesterday' requires Simple Past. The irregular past tense form of the verb 'buy' is 'bought'.",
+        explainAm: "'buy' (መግዛት) የሚለው ግስ ያለፈ ጊዜ ቅጽ መደበኛ ስላልሆነ 'bought' (ገዛሁ) ይሆናል።"
+      },
+      {
+        id: 38,
+        section: "Part III: Grammar & Punctuation",
+        question: "They ______ quietly on the carpet to hear the announcement.",
+        options: {
+          A: "sit",
+          B: "sat",
+          C: "sits",
+          D: "sitting"
+        },
+        correct: "B",
+        explainEn: "To indicate a completed action in the past, we use the irregular past tense form 'sat' (from 'sit').",
+        explainAm: "የተከናወነን ያለፈ ድርጊት ለመግለጽ የ'sit' ያለፈ ጊዜ ቅጽ የሆነውን 'sat' (ተቀመጡ) እንጠቀማለን።"
+      },
+      {
+        id: 39,
+        section: "Part III: Grammar & Punctuation",
+        question: "Rahel ______ behind the door when we played hide-and-seek.",
+        options: {
+          A: "hid",
+          B: "hide",
+          C: "hides",
+          D: "hidden"
+        },
+        correct: "A",
+        explainEn: "The action occurred during the past event 'played'. The simple past form of the irregular verb 'hide' is 'hid'.",
+        explainAm: "ድርጊቱ የተከናወነው ባለፈ ጊዜ 'played' ውስጥ ነው። ስለዚህ የ'hide' ያለፈ ጊዜ 'hid' ይሆናል።"
+      },
+      {
+        id: 40,
+        section: "Part III: Grammar & Punctuation",
+        question: "Haddas ______ Embet a deep personal secret this morning.",
+        options: {
+          A: "tell",
+          B: "tells",
+          C: "told",
+          D: "telling"
+        },
+        correct: "C",
+        explainEn: "'This morning' acts as a completed past time period here. The past form of 'tell' is 'told'.",
+        explainAm: "'this morning' (ዛሬ ጠዋት) ያለፈን ጊዜ ያሳያል። የ'tell' ያለፈ ጊዜ 'told' (ነገረች) ነው።"
+      },
+      {
+        id: 41,
+        section: "Part III: Grammar & Punctuation",
+        question: "Mrs. Chaltu was very angry, so she ______ the classroom door.",
+        options: {
+          A: "shuts",
+          B: "shut",
+          C: "shutting",
+          D: "is shut"
+        },
+        correct: "B",
+        explainEn: "The clause 'was very angry' is in the past tense. The irregular verb 'shut' remains 'shut' in the past.",
+        explainAm: "ዓረፍተ ነገሩ ያለፈ ጊዜ መሆኑን 'was' ያሳያል። 'shut' (መዝጋት) ያለፈ ጊዜውም ያው 'shut' ነው።"
+      },
+      {
+        id: 42,
+        section: "Part III: Grammar & Punctuation",
+        question: "Ujulu ______ seven miles yesterday because he missed the school bus.",
+        options: {
+          A: "runs",
+          B: "run",
+          C: "ran",
+          D: "running"
+        },
+        correct: "C",
+        explainEn: "'Yesterday' requires the irregular past tense form of 'run', which is 'ran'.",
+        explainAm: "'yesterday' (ትላንት) ያለፈ ጊዜ በመሆኑ የ'run' ያለፈ ጊዜ 'ran' (ሮጠ) ይሆናል።"
+      },
+      {
+        id: 43,
+        section: "Part III: Grammar & Punctuation",
+        question: "Mirgisa: 'I ______ much last night, so I feel very tired now.'",
+        options: {
+          A: "didn't sleep",
+          B: "don't sleep",
+          C: "slept not",
+          D: "am not sleeping"
+        },
+        correct: "A",
+        explainEn: "'Last night' denotes the past. The past negative form is built with 'didn't' + base verb 'sleep'.",
+        explainAm: "'Last night' (ትላንት ማታ) ያለፈን ጊዜ ስለሚወክል አሉታዊ ያለፈ ጊዜ 'didn't sleep' ይሆናል።"
+      },
+      {
+        id: 44,
+        section: "Part III: Grammar & Punctuation",
+        question: "A collective noun: A ______ of lions was seen sleeping under the shade.",
+        options: {
+          A: "herd",
+          B: "pack",
+          C: "pride",
+          D: "swarm"
+        },
+        correct: "C",
+        explainEn: "The correct collective noun specifically used for a group of lions is a 'pride'.",
+        explainAm: "የአንበሶች ስብስብ መግለጫ ህብረት ስም 'pride' (ኩራት/መንጋ) በመባል ይታወቃል።"
+      },
+      {
+        id: 45,
+        section: "Part III: Grammar & Punctuation",
+        question: "The aggressive ______ of wolves chased the deer into the woods.",
+        options: {
+          A: "flock",
+          B: "pack",
+          C: "school",
+          D: "band"
+        },
+        correct: "B",
+        explainEn: "The standard collective noun used for a group of wolves is a 'pack'.",
+        explainAm: "የተኩላዎች ስብስብ መግለጫ ህብረት ስም 'pack' (መንጋ) ይባላል።"
+      },
+      {
+        id: 46,
+        section: "Part III: Grammar & Punctuation",
+        question: "A large ______ of angry bees flew out from the tall tree.",
+        options: {
+          A: "swarm",
+          B: "team",
+          C: "herd",
+          D: "class"
+        },
+        correct: "A",
+        explainEn: "The correct collective noun for flying insects, especially bees, is 'swarm'.",
+        explainAm: "ለንቦች ወይም በራሪ ነፍሳት ስብስብ የምንጠቀመው ህብረት ስም 'swarm' (ቀፎ/መንጋ) ነው።"
+      },
+      {
+        id: 47,
+        section: "Part III: Grammar & Punctuation",
+        question: "Choose the correct punctuation: 'Do you know what I did last week'",
+        options: {
+          A: ". (Period)",
+          B: "! (Exclamation Mark)",
+          C: "? (Question Mark)",
+          D: ", (Comma)"
+        },
+        correct: "C",
+        explainEn: "The sentence starts with 'Do', making it an interrogative sentence that requires a Question Mark (?).",
+        explainAm: "ዓረፍተ ነገሩ ጥያቄያዊ በመሆኑ መጨረሻው ላይ የጥያቄ ምልክት (?) መያዝ አለበት።"
+      },
+      {
+        id: 48,
+        section: "Part III: Grammar & Punctuation",
+        question: "Choose the correct punctuation: 'Wow, did we have fun'",
+        options: {
+          A: ". (Period)",
+          B: "! (Exclamation Mark)",
+          C: "? (Question Mark)",
+          D: "; (Semicolon)"
+        },
+        correct: "B",
+        explainEn: "The expression starts with 'Wow', indicating strong emotion or exclamation, which requires an Exclamation Mark (!).",
+        explainAm: "አረፍተ ነገሩ በ 'Wow' (ዋው) ስለሚጀምር ስሜትን ገላጭ በመሆኑ የቃለ አጋኖ ምልክት (!) ያስፈልገዋል።"
+      },
+      {
+        id: 49,
+        section: "Part III: Grammar & Punctuation",
+        question: "Choose the correct punctuation: 'Our family went to the museum'",
+        options: {
+          A: ". (Period)",
+          B: "? (Question Mark)",
+          C: "! (Exclamation Mark)",
+          D: ": (Colon)"
+        },
+        correct: "A",
+        explainEn: "This is a simple declarative statement, which must end with a Period (.).",
+        explainAm: "ይህ መደበኛ መግለጫ ዓረፍተ ነገር ስለሆነ በመጨረሻው ላይ ነጥብ (.) ይፈልጋል።"
+      },
+      {
+        id: 50,
+        section: "Part III: Grammar & Punctuation",
+        question: "Which sentence is written with correct capitalization and punctuation?",
+        options: {
+          A: "elsa wakes up early.",
+          B: "Elsa wakes up early?",
+          C: "Elsa wakes up early.",
+          D: "Elsa Wakes up Early,"
+        },
+        correct: "C",
+        explainEn: "Option C correctly capitalizes the proper noun 'Elsa' and ends the statement with a period. Other options have mistakes in either capitalization or punctuation.",
+        explainAm: "ምርጫ ሐ (C) 'Elsa' የሚለውን ስም በትክክል በትልቅ ፊደል ይጀምራል፣ እንዲሁም መጨረሻው ላይ ነጥብ ያደርጋል።"
+      }
+    ];
+
+    // --- SOUND NARRATION ENGINE (OFFLINE) ---
+    // Locates a British voice or fallback
+    function loadBritishVoice() {
+      if(!synth) return;
+      let voices = synth.getVoices();
+      // Look for British English voices
+      let match = voices.find(v => v.lang.includes('en-GB'));
+      if(!match) {
+        // Fallback to general English
+        match = voices.find(v => v.lang.startsWith('en'));
+      }
+      britishVoice = match;
+    }
+
+    if (typeof speechSynthesis !== 'undefined' && speechSynthesis.onvoiceschanged !== undefined) {
+      speechSynthesis.onvoiceschanged = loadBritishVoice;
+    }
+    loadBritishVoice();
+
+    function announceState(text) {
+      if (!globalNarratorActive || !synth) return;
+      synth.cancel(); // Terminate ongoing speech
+      let utterance = new SpeechSynthesisUtterance(text);
+      if(britishVoice) {
+        utterance.voice = britishVoice;
+      }
+      utterance.rate = 0.92; // Slightly slower, easy for children to comprehend
+      utterance.pitch = 1.05; // Golden high-clarity pitch
+      
+      utterance.onstart = () => {
+        document.getElementById('narratorIndicator').classList.remove('hidden');
+      };
+      utterance.onend = () => {
+        document.getElementById('narratorIndicator').classList.add('hidden');
+      };
+      synth.speak(utterance);
+    }
+
+    function toggleGlobalNarrator() {
+      globalNarratorActive = !globalNarratorActive;
+      const stateLabel = document.getElementById('narratorStateLabel');
+      const icon = document.getElementById('narratorIcon');
+      if(globalNarratorActive) {
+        stateLabel.innerText = "ON";
+        stateLabel.className = "text-green-600 font-bold";
+        icon.className = "fa-solid fa-volume-high text-indigo-600 text-sm";
+        announceState("British voice narrator is now activated.");
+      } else {
+        stateLabel.innerText = "OFF";
+        stateLabel.className = "text-rose-500 font-bold";
+        icon.className = "fa-solid fa-volume-xmark text-slate-400 text-sm";
+        if(synth) synth.cancel();
+      }
+    }
+
+    // --- ASSESSMENT PLATFORM ACTIONS ---
+    function startAssessment(event) {
+      event.preventDefault();
+      const nameVal = document.getElementById('studentName').value.trim();
+      const idVal = document.getElementById('studentId').value.trim();
+      
+      if(!nameVal || !idVal) return;
+
+      activeStudent.name = nameVal;
+      activeStudent.id = idVal;
+
+      // Update UI panels
+      document.getElementById('trackerStudentName').innerText = activeStudent.name;
+      document.getElementById('trackerStudentId').innerText = `ID: ${activeStudent.id}`;
+      
+      document.getElementById('startScreen').classList.add('hidden');
+      document.getElementById('quizScreen').classList.remove('hidden');
+
+      initializeGridMap();
+      renderQuestion();
+      announceState(`Hello ${activeStudent.name}, welcome to your English Assessment. Please read or listen to each question, make your choice, and read the explanation provided.`);
+    }
+
+    function initializeGridMap() {
+      const grid = document.getElementById('questionGrid');
+      grid.innerHTML = "";
+      for (let i = 0; i < assessmentQuestions.length; i++) {
+        let btn = document.createElement('button');
+        btn.id = `grid-btn-${i}`;
+        btn.innerText = i + 1;
+        btn.className = "p-2 text-xs font-bold rounded-lg border border-slate-200 text-slate-700 bg-white hover:bg-slate-50 transition active:scale-95 flex items-center justify-center h-8";
+        btn.onclick = () => jumpToQuestion(i);
+        grid.appendChild(btn);
+      }
+      updateMapStates();
+    }
+
+    function updateMapStates() {
+      for (let i = 0; i < assessmentQuestions.length; i++) {
+        const btn = document.getElementById(`grid-btn-${i}`);
+        if(!btn) continue;
+
+        // Reset classes
+        btn.className = "p-2 text-xs font-bold rounded-lg border transition active:scale-95 flex items-center justify-center h-8 ";
+
+        if (i === activeQuestionIndex) {
+          // Active state
+          btn.className += "border-2 border-indigo-600 text-indigo-700 bg-indigo-50 font-extrabold shadow-sm shadow-indigo-100";
+        } else if (questionAnswers[i]) {
+          // Completed state
+          if (questionAnswers[i].correct) {
+            btn.className += "bg-green-500 text-white border-green-600 shadow-sm shadow-green-100";
+          } else {
+            btn.className += "bg-rose-500 text-white border-rose-600 shadow-sm shadow-rose-100";
+          }
+        } else {
+          // Unanswered state
+          btn.className += "border-slate-200 text-slate-700 bg-white hover:bg-slate-100";
+        }
+      }
+
+      // Update completion parameters
+      const answeredCount = Object.keys(questionAnswers).length;
+      const progressPercent = Math.round((answeredCount / assessmentQuestions.length) * 100);
+      document.getElementById('completionIndicator').innerText = `${progressPercent}%`;
+      document.getElementById('gridProgressText').innerText = `${answeredCount}/50 Completed`;
+
+      // Update Score parameter live
+      let correctCount = 0;
+      for (let key in questionAnswers) {
+        if (questionAnswers[key].correct) correctCount++;
+      }
+      document.getElementById('scoreIndicator').innerText = `${correctCount} / 50`;
+    }
+
+    function renderQuestion() {
+      const q = assessmentQuestions[activeQuestionIndex];
+      
+      // Update UI Text fields
+      document.getElementById('sectionBadge').innerText = q.section;
+      document.getElementById('questionNumberIndicator').innerText = q.id;
+      document.getElementById('questionText').innerText = q.question;
+
+      // Update Skip / Next / Submit Controls
+      const skipBtn = document.getElementById('skipBtn');
+      const submitTestBtn = document.getElementById('submitTestBtn');
+      const isLast = activeQuestionIndex === assessmentQuestions.length - 1;
+      
+      if(isLast) {
+        skipBtn.classList.add('hidden');
+        submitTestBtn.classList.remove('hidden');
+      } else {
+        skipBtn.classList.remove('hidden');
+        submitTestBtn.classList.add('hidden');
+      }
+
+      // Render Options
+      const wrapper = document.getElementById('optionsWrapper');
+      wrapper.innerHTML = "";
+
+      const alphabet = ["A", "B", "C", "D"];
+      alphabet.forEach(letter => {
+        if (q.options[letter]) {
+          const btn = document.createElement('button');
+          btn.id = `option-btn-${letter}`;
+          btn.className = "w-full text-left p-4 rounded-xl border border-slate-200 hover:border-indigo-400 bg-white text-xs md:text-sm font-semibold transition-all flex items-start gap-3 transform hover:translate-x-1 active:scale-99";
+          
+          let prefix = document.createElement('span');
+          prefix.className = "bg-slate-100 text-slate-600 w-6 h-6 rounded-md font-extrabold flex items-center justify-center shrink-0 border border-slate-200";
+          prefix.innerText = letter;
+
+          let label = document.createElement('span');
+          label.className = "pt-0.5 text-slate-700 leading-normal";
+          label.innerText = q.options[letter];
+
+          btn.appendChild(prefix);
+          btn.appendChild(label);
+          
+          btn.onclick = () => selectOption(letter);
+          wrapper.appendChild(btn);
+        }
+      });
+
+      // Clear or show Explanation container
+      const expContainer = document.getElementById('explanationContainer');
+      if (questionAnswers[activeQuestionIndex]) {
+        // Locked selection
+        const saved = questionAnswers[activeQuestionIndex];
+        revealAnswerStatus(saved.chosenOpt);
+      } else {
+        expContainer.classList.add('hidden');
+      }
+
+      updateMapStates();
+    }
+
+    function selectOption(letter) {
+      // Guard: block option change if already locked
+      if(questionAnswers[activeQuestionIndex]) return;
+
+      const q = assessmentQuestions[activeQuestionIndex];
+      const isCorrect = letter === q.correct;
+      
+      // Save answer state
+      questionAnswers[activeQuestionIndex] = {
+        chosenOpt: letter,
+        correct: isCorrect
+      };
+
+      revealAnswerStatus(letter);
+      updateMapStates();
+
+      // Trigger automatic audio feedback for candidate engagement
+      if (isCorrect) {
+        announceState("Splendid! That is correct.");
+      } else {
+        announceState(`Incorrect. The correct answer is option ${q.correct}.`);
+      }
+    }
+
+    function revealAnswerStatus(chosenLetter) {
+      const q = assessmentQuestions[activeQuestionIndex];
+      const correctLetter = q.correct;
+
+      const alphabet = ["A", "B", "C", "D"];
+      alphabet.forEach(letter => {
+        const btn = document.getElementById(`option-btn-${letter}`);
+        if(!btn) return;
+        
+        btn.disabled = true; // disable further clicks
+        const prefix = btn.querySelector('span:first-child');
+
+        if (letter === correctLetter) {
+          // Highlight correct green
+          btn.className = "w-full text-left p-4 rounded-xl border border-emerald-500 bg-emerald-50 text-xs md:text-sm font-bold transition-all flex items-start gap-3 shadow-md shadow-emerald-50/50";
+          prefix.className = "bg-emerald-600 text-white w-6 h-6 rounded-md font-extrabold flex items-center justify-center shrink-0";
+        } else if (letter === chosenLetter) {
+          // Highlight incorrect red
+          btn.className = "w-full text-left p-4 rounded-xl border-2 border-rose-500 bg-rose-50 text-xs md:text-sm font-semibold transition-all flex items-start gap-3 shadow-md shadow-rose-50/50";
+          prefix.className = "bg-rose-600 text-white w-6 h-6 rounded-md font-extrabold flex items-center justify-center shrink-0";
+        } else {
+          // Muted regular options
+          btn.className = "w-full text-left p-4 rounded-xl border border-slate-100 bg-slate-50/50 text-xs md:text-sm font-medium text-slate-400 transition-all flex items-start gap-3 opacity-60";
+        }
+      });
+
+      // Update Explanation Panel
+      document.getElementById('explanationTextEn').innerText = q.explainEn;
+      document.getElementById('explanationTextAm').innerText = q.explainAm;
+      document.getElementById('explanationContainer').classList.remove('hidden');
+    }
+
+    function jumpToQuestion(idx) {
+      activeQuestionIndex = idx;
+      renderQuestion();
+    }
+
+    function prevQuestion() {
+      if(activeQuestionIndex > 0) {
+        activeQuestionIndex--;
+        renderQuestion();
+      }
+    }
+
+    function nextQuestion() {
+      if(activeQuestionIndex < assessmentQuestions.length - 1) {
+        activeQuestionIndex++;
+        renderQuestion();
+      }
+    }
+
+    function readActiveQuestion() {
+      const q = assessmentQuestions[activeQuestionIndex];
+      let narrationText = `Question ${q.id}: ${q.question}. `;
+      const alphabet = ["A", "B", "C", "D"];
+      alphabet.forEach(letter => {
+        if(q.options[letter]) {
+          narrationText += `Option ${letter}: ${q.options[letter]}. `;
+        }
+      });
+      announceState(narrationText);
+    }
+
+    function speakExplanation() {
+      const q = assessmentQuestions[activeQuestionIndex];
+      // Speak only English part as British synthesizer reads english correctly
+      announceState(`Explanation: ${q.explainEn}`);
+    }
+
+    // --- FINAL SUBMISSION PIPELINE ---
+    function triggerTestSubmission() {
+      const answeredCount = Object.keys(questionAnswers).length;
+      
+      // Calculate active metrics
+      let scoreCount = 0;
+      for (let key in questionAnswers) {
+        if (questionAnswers[key].correct) scoreCount++;
+      }
+      const finalPercentage = Math.round((scoreCount / assessmentQuestions.length) * 100);
+
+      // Save student logs locally for Teacher Dashboard
+      const submissionLog = {
+        name: activeStudent.name,
+        id: activeStudent.id,
+        score: scoreCount,
+        percentage: finalPercentage,
+        timestamp: new Date().toLocaleTimeString() + " " + new Date().toLocaleDateString()
+      };
+
+      teacherSubmissions.unshift(submissionLog);
+      localStorage.setItem('grade4_assessment_submissions', JSON.stringify(teacherSubmissions));
+
+      // Update Results Modal Fields
+      document.getElementById('resStudentName').innerText = activeStudent.name;
+      document.getElementById('resStudentId').innerText = `ID: ${activeStudent.id}`;
+      document.getElementById('resScore').innerText = `${scoreCount} / 50`;
+      document.getElementById('resPercentage').innerText = `${finalPercentage}% Grade`;
+
+      // Custom message banner
+      const banner = document.getElementById('performanceBanner');
+      if(finalPercentage >= 85) {
+        banner.className = "p-3.5 rounded-xl text-center font-bold text-xs bg-emerald-100 text-emerald-800";
+        banner.innerText = "⭐ Outstanding Achievement! You have demonstrated exceptional English capability!";
+        announceState(`Congratulations, ${activeStudent.name}! You scored ${scoreCount} out of 50. That is an outstanding achievement!`);
+      } else if (finalPercentage >= 60) {
+        banner.className = "p-3.5 rounded-xl text-center font-bold text-xs bg-indigo-100 text-indigo-800";
+        banner.innerText = "Great Job! You successfully passed the assessment.";
+        announceState(`Good job, ${activeStudent.name}! You scored ${scoreCount} out of 50. You successfully passed.`);
+      } else {
+        banner.className = "p-3.5 rounded-xl text-center font-bold text-xs bg-rose-100 text-rose-800";
+        banner.innerText = "Keep practicing. Continuous review will help you sharpen your skills!";
+        announceState(`Well tried, ${activeStudent.name}. You scored ${scoreCount} out of 50. Keep practicing to sharpen your skills.`);
+      }
+
+      // Hide Assessment layout and show Results
+      document.getElementById('quizScreen').classList.add('hidden');
+      document.getElementById('resultsScreen').classList.remove('hidden');
+    }
+
+    // --- EMAIL COMPOSER OUTLET ---
+    function dispatchScoreEmail() {
+      let scoreCount = 0;
+      for (let key in questionAnswers) {
+        if (questionAnswers[key].correct) scoreCount++;
+      }
+      const pct = Math.round((scoreCount / assessmentQuestions.length) * 100);
+
+      const recipient = "mesayferedegn2@gmail.com";
+      const subject = encodeURIComponent(`Grade 4 Quiz Results: ${activeStudent.name} (${activeStudent.id})`);
+      
+      let emailBody = `GRADES SUMMARY PROFILE\n`;
+      emailBody += `==========================\n`;
+      emailBody += `Student Full Name: ${activeStudent.name}\n`;
+      emailBody += `Student ID Number: ${activeStudent.id}\n`;
+      emailBody += `Raw Score Achieved: ${scoreCount} / 50 Correct\n`;
+      emailBody += `Percentage Earned: ${pct}%\n`;
+      emailBody += `Submitted Timestamp: ${new Date().toString()}\n\n`;
+      emailBody += `BRIEF ITEM CORRELATION (Explanations read online):\n`;
+
+      assessmentQuestions.forEach((q, idx) => {
+        const record = questionAnswers[idx];
+        const statusStr = record ? (record.correct ? "CORRECT" : `INCORRECT (Chose Option ${record.chosenOpt})`) : "SKIPPED";
+        emailBody += `Q${q.id}: ${statusStr} [Answer: Option ${q.correct}]\n`;
+      });
+
+      emailBody += `\nSystem: Grade 4 English Online Portal 2026`;
+      
+      const mailtoUrl = `mailto:${recipient}?subject=${subject}&body=${encodeURIComponent(emailBody)}`;
+      window.location.href = mailtoUrl;
+    }
+
+    // --- RESET APP FOR RETACOS ---
+    function restartAssessment() {
+      // Reset variables
+      activeQuestionIndex = 0;
+      questionAnswers = {};
+
+      document.getElementById('resultsScreen').classList.add('hidden');
+      document.getElementById('quizScreen').classList.add('hidden');
+      document.getElementById('startScreen').classList.remove('hidden');
+      
+      // Reset registration forms
+      document.getElementById('studentName').value = "";
+      document.getElementById('studentId').value = "";
+    }
+
+    // --- TEACHER VIEW MANAGEMENT ---
+    function toggleTeacherDashboard(forceShow = false) {
+      const dash = document.getElementById('teacherDashboard');
+      if (forceShow) {
+        dash.classList.remove('hidden');
+        renderTeacherRecords();
+        return;
+      }
+      dash.classList.toggle('hidden');
+      if (!dash.classList.contains('hidden')) {
+        renderTeacherRecords();
+      }
+    }
+
+    function renderTeacherRecords() {
+      const tbody = document.getElementById('teacherTableBody');
+      const emptyState = document.getElementById('emptyDashboardState');
+      tbody.innerHTML = "";
+
+      if(teacherSubmissions.length === 0) {
+        emptyState.classList.remove('hidden');
+        return;
+      }
+      emptyState.classList.add('hidden');
+
+      teacherSubmissions.forEach(sub => {
+        const row = document.createElement('tr');
+        row.className = "border-b border-slate-100 text-slate-700 hover:bg-slate-50 transition";
+        row.innerHTML = `
+          <td class="p-3 font-semibold text-slate-900">${sub.name}</td>
+          <td class="p-3 font-mono">${sub.id}</td>
+          <td class="p-3 font-bold">${sub.score} / 50</td>
+          <td class="p-3 font-extrabold text-indigo-600">${sub.percentage}%</td>
+          <td class="p-3 text-slate-400 text-[10px]">${sub.timestamp}</td>
+        `;
+        tbody.appendChild(row);
+      });
+    }
+
+    function clearDashboardRecords() {
+      if(confirm("Are you sure you want to permanently delete all logged score histories in this session?")) {
+        teacherSubmissions = [];
+        localStorage.removeItem('grade4_assessment_submissions');
+        renderTeacherRecords();
+      }
+    }
+  </script>
+</body>
+</html>
